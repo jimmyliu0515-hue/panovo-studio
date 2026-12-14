@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PANOVO Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19191b;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:0;background:none;padding:0}nav,section,footer{width:min(90%,1180px);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}nav{height:66px;font-size:14px}b{font:900 21px Arial;letter-spacing:-1.3px}header{background:#f5f5f7;text-align:center;padding:70px 0 0;overflow:hidden}h1{font-size:clamp(42px,7vw,104px);letter-spacing:-.065em;margin:0;line-height:1.1}p{line-height:1.6;color:#646469}header p{font-size:clamp(17px,1.6vw,24px);margin:14px 0}header a{color:#06c}canvas,img,video{width:100%;display:block;object-fit:cover}header #hero{max-width:1040px;margin:12px auto 0}#hero>*{aspect-ratio:2.1}section{padding:80px 0}h2{font-size:clamp(32px,4vw,58px);margin:0 0 32px;letter-spacing:-.055em}#filters{display:flex;gap:10px;overflow:auto;margin-bottom:28px}#filters button,.pill{white-space:nowrap;font-size:14px;padding:10px 17px;background:#f5f5f7;border-radius:30px}#filters .on,.dark{color:white;background:#19191b}#grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 22px}article{text-align:left}article canvas{border-radius:19px;transition:transform .4s}article button{width:100%;text-align:left}article button:hover canvas{transform:scale(.985)}h3{font-size:24px;margin:17px 0 5px;letter-spacing:-.04em}small,footer{color:#68686c;font-size:14px}#about,footer{border-top:1px solid #ddd}#about p{font-size:22px;max-width:620px}footer{padding:32px 0}dialog{border:0;border-radius:22px;padding:28px;width:min(92%,640px)}dialog::backdrop{background:#0007;backdrop-filter:blur(9px)}dialog h3{margin:0}input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0 18px;font:inherit}dialog canvas{margin-top:20px}label{display:block}button:hover,a:hover{opacity:.75}@media(max-width:680px){#grid{grid-template-columns:1fr}header{padding-top:56px}#hero{width:135%;transform:translateX(-13%)}section{padding:48px 0}.row{gap:15px}#filters button{padding:9px 12px}nav{height:58px}#about p{font-size:18px}}
+</style>
+<nav><a href="#"><b>PANOVO.</b></a><div class="row"><a href="#works">精选作品</a><a href="#about">关于我</a></div></nav>
+<header><h1 id="headline">PANOVO Studio</h1><p id="tag">以创意为斧，探索设计、产品与未来。</p><a href="#works">浏览作品</a><div id="hero"></div></header>
+<section id="works"><h2>精选作品</h2><div id="filters"></div><div id="grid"></div></section>
+<section id="about"><h2>关于我</h2><p>这里是 PANOVO Studio，我的个人设计作品集。我在这里记录界面、平面与动态影像的创作实验。</p></section>
+<footer>© PANOVO Studio<button onclick="edit.showModal()">后台预览</button></footer>
+<dialog id="detail"><div class="row"><h3 id="nameplate"></h3><button onclick="detail.close()">关闭</button></div><div id="art"></div><p id="desc"></p></dialog>
+<dialog id="edit"><div class="row"><h3>首页设置</h3><button onclick="edit.close()">关闭</button></div><p>调整首屏内容，仅在本次预览中生效。</p><label>主标题<input id="titleInput" value="PANOVO Studio"></label><label>副标题<input id="subInput" value="以创意为斧，探索设计、产品与未来。"></label><label>首屏图片或视频<input type="file" accept="image/*,video/*" id="upload"></label><div class="row"><button onclick="location.reload()">恢复示例</button><button class="pill dark" id="apply">应用并预览</button></div></dialog>
+<script>
+const items=['潮汐 · Tides','折页 · Fold','银环 · Orbit','余晖 · Afterglow'],cats=['UI/UX','平面设计','AI 创作','视频后期'],notes=['用一条潮位曲线呈现一天的涨落。','从纸张的折痕出发，探索字形和空间的关系。','一条连续的银色曲线，在不同角度映出冷暖光。','以日落时的光晕和颗粒作为短片的视觉基调。']
+function draw(i){
+let c=document.createElement('canvas'),w=c.width=1600,h=c.height=i<0?762:1100,g=c.getContext('2d'),pi=Math.PI
+g.fillStyle=['#f5f5f7','#afcfe8','#ff5124','#121317','#270f23'][i+1];g.fillRect(0,0,w,h)
+if(i<0||i===2){
+g.translate(800,h*.52);g.scale(i<0?1:.9,i<0?1:1.32)
+let pts=[];for(let j=0;j<3200;j++){let a=j*pi/1600;pts.push([536*Math.cos(a)+52*Math.sin(3*a),204*Math.sin(2*a)-78*Math.cos(a),Math.sin(a),a])}
+for(let [x,y,z,a] of pts.sort((a,b)=>a[2]-b[2])){
+let r=107+22*z+18*Math.cos(3*a),q=g.createRadialGradient(x-r*.33,y-r*.5,0,x,y,r)
+;['#fff','#eaf4ff','#93a8c6','#263958','#111827','#a1b7d7','#fff','#687688'].forEach((v,j)=>q.addColorStop([0,.27,.49,.64,.74,.87,.95,1][j],v));g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,pi*2);g.fill()}
+}else if(i===0){g.fillStyle='#14253d';g.beginPath();g.roundRect(512,85,576,1100,85);g.fill();g.fillStyle='white';g.font='40px Arial';g.fillText('TIDES',570,225);g.font='130px Arial';g.fillText('2.48 m',570,450);for(let j=0;j<55;j++){g.strokeStyle='#8bdfff';g.beginPath();for(let x=513;x<1088;x++)g.lineTo(x,735+j*6+96*Math.sin(x/112+j*.042));g.stroke()}}
+else if(i===1){g.translate(800,550);g.rotate(-.34);g.font='900 430px Arial';for(let j=0;j<3;j++){g.fillStyle=j===1?'#fff4db':'#171717';g.fillText('FOLD',-610,j*330-170)}}
+else{let q=g.createRadialGradient(800,680,60,800,680,850);['#fff7be','#ff9637','#e54328','#672144','#130e28'].forEach((v,j)=>q.addColorStop(j/4,v));g.fillStyle=q;g.fillRect(0,0,w,h);g.fillStyle='#190f23';g.fillRect(0,735,w,400);g.fillStyle='white';g.font='italic 121px Georgia';g.fillText('Afterglow',540,950)}
+return c}
+hero.append(draw(-1))
+function show(k){grid.replaceChildren();[...filters.children].forEach((b,j)=>b.className=j===k?'on':'');items.forEach((n,i)=>{if(k&&i!==k-1)return;let a=document.createElement('article');a.innerHTML='<button><h3>'+n+'</h3><small>'+cats[i]+' · 概念示例</small></button>';a.firstChild.prepend(draw(i));a.firstChild.onclick=()=>{art.replaceChildren(draw(i));nameplate.textContent=n;desc.textContent=notes[i];detail.showModal()};grid.append(a)})}
+;['全部',...cats].forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>show(i);filters.append(b)});show(0)
+apply.onclick=()=>{headline.textContent=titleInput.value;tag.textContent=subInput.value;let f=upload.files[0];if(f){let m=document.createElement(f.type.startsWith('video')?'video':'img');m.src=URL.createObjectURL(f);m.controls=true;m.muted=true;m.playsInline=true;hero.replaceChildren(m)}edit.close();location.hash='';scrollTo(0,0)}
+</script></html>
